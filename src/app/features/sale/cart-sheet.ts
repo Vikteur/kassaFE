@@ -10,7 +10,8 @@ import { CartPanel } from './cart-panel';
   template: `<app-cart-panel variant="sheet" (closed)="ref.dismiss()" />`,
   styles: `
     :host {
-      display: block;
+      display: flex;
+      flex-direction: column;
       max-height: 82vh;
       overflow: hidden;
     }

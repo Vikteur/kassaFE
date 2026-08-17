@@ -1,7 +1,18 @@
+// The host is a flex item of the aside (and of the bottom sheet). Without this
+// it sizes to its own content and leaves the rest of the column empty.
+:host {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
 .panel {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  height: 100%;
+  width: 100%;
+  min-width: 0;
   min-height: 0;
   background: var(--surface);
 
