@@ -101,7 +101,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 46px;
+    min-height: 44px;
     border-radius: var(--r-sm);
     padding: 6px 10px;
   }
@@ -119,20 +119,9 @@ body {
     font-weight: 700;
   }
 
-  &__text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.25;
-  }
-
   &__name {
     font-size: 13px;
     font-weight: 500;
-  }
-
-  &__role {
-    font-size: 11px;
-    color: var(--muted);
   }
 
   &__check {

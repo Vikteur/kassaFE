@@ -20,11 +20,10 @@ export interface Item {
   updatedAt: string;
 }
 
+/** Whoever is at the till. A sale is attributed to them and nothing more. */
 export interface Employee {
   id: string;
   name: string;
-  role: string;
-  active: boolean;
 }
 
 export type PaymentMethod = 'CASH' | 'CARD';

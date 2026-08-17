@@ -39,10 +39,7 @@
       @for (employee of store.employees(); track employee.id) {
         <button type="button" mat-menu-item class="user-menu__row" (click)="pickEmployee(employee.id)">
           <span class="user-menu__initials" aria-hidden="true">{{ employeeInitials(employee.name) }}</span>
-          <span class="user-menu__text">
-            <span class="user-menu__name">{{ employee.name }}</span>
-            <span class="user-menu__role">{{ employee.role }}</span>
-          </span>
+          <span class="user-menu__name">{{ employee.name }}</span>
           @if (employee.id === store.employeeId()) {
             <app-icon name="check" class="user-menu__check" />
           }
