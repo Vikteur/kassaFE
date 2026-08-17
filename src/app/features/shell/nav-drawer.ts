@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-import { Preferences } from '../../core/db/preferences';
 import { PosStore } from '../../core/store/pos-store';
 import { ShellState } from './shell-state';
 
@@ -15,10 +14,7 @@ import { ShellState } from './shell-state';
         <nav class="drawer" (click)="$event.stopPropagation()" aria-label="Navigatie">
           <div class="drawer__brand">
             <span class="drawer__mark" aria-hidden="true">K</span>
-            <span class="drawer__titles">
-              <span class="drawer__shop">Vespardennes</span>
-              <span class="drawer__till">Kassa {{ tillLabel }}</span>
-            </span>
+            <span class="drawer__shop">Vespardennes</span>
           </div>
 
           <div class="drawer__links">
@@ -43,9 +39,6 @@ import { ShellState } from './shell-state';
 export class NavDrawer {
   protected readonly shell = inject(ShellState);
   protected readonly store = inject(PosStore);
-
-  /** Last four characters of the device id: enough to tell two tills apart. */
-  protected readonly tillLabel = inject(Preferences).deviceId.slice(-4).toUpperCase();
 
   protected readonly initials = computed(() => {
     const name = this.store.currentEmployee()?.name;

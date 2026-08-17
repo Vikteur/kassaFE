@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 
 import { PeriodType } from '../../core/models';
 import { ReportResult, ReportSource } from '../../core/reports/report-source';
@@ -10,7 +9,6 @@ import { Viewport } from '../../core/ui/viewport';
 import { downloadCsv, reportFilename, reportToCsv } from '../../core/util/csv';
 import { eur } from '../../core/util/money';
 import { PERIOD_DEPTH, PERIOD_LABEL, PERIOD_TYPES, periodLabel } from '../../core/util/periods';
-import { MailDialog, MailDialogData } from './mail-dialog';
 import { PeriodCalendar } from './period-calendar';
 
 @Component({
@@ -22,7 +20,6 @@ import { PeriodCalendar } from './period-calendar';
 })
 export class HistoryPage {
   private readonly source = inject(ReportSource);
-  private readonly dialog = inject(MatDialog);
   protected readonly viewport = inject(Viewport);
   protected readonly connectivity = inject(Connectivity);
 
@@ -59,12 +56,7 @@ export class HistoryPage {
         money: false,
         hint: `gemiddeld ${eur(perTransaction)} per bon`,
       },
-      {
-        label: 'Verkochte artikelen',
-        value: report.stats.qty,
-        money: false,
-        hint: `${report.rows.length} verschillende artikelen`,
-      },
+      { label: 'Verkochte artikelen', value: report.stats.qty, money: false, hint: '' },
     ];
   });
 
@@ -106,21 +98,6 @@ export class HistoryPage {
     const report = this.result()?.report;
     if (!report) return;
     downloadCsv(reportFilename(report.period, report.from), reportToCsv(report));
-  }
-
-  protected openMail(): void {
-    const report = this.result()?.report;
-    if (!report) return;
-    this.dialog.open<MailDialog, MailDialogData>(MailDialog, {
-      panelClass: 'kassa-dialog',
-      width: '440px',
-      maxWidth: '94vw',
-      data: {
-        filename: reportFilename(report.period, report.from),
-        periodLabel: this.rangeLabel(),
-        revenueCents: report.stats.revenueCents,
-      },
-    });
   }
 
   private async load(period: PeriodType, offset: number): Promise<void> {

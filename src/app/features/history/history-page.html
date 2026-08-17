@@ -31,9 +31,6 @@
       <button type="button" class="iconbtn" (click)="exportCsv()" title="Exporteer naar Excel">
         <app-icon name="download" />
       </button>
-      <button type="button" class="dark" (click)="openMail()" title="Verstuur via e-mail">
-        <app-icon name="mail" />
-      </button>
     </div>
   </div>
 
@@ -110,7 +107,7 @@
               {{ stat.value }}
             }
           </span>
-          @if (viewport.isDesktop()) {
+          @if (viewport.isDesktop() && stat.hint) {
             <span class="stat__hint">{{ stat.hint }}</span>
           }
         </div>
