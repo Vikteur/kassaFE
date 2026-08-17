@@ -26,13 +26,6 @@ export class InventoryPage {
 
   protected readonly confirmingId = signal<string | null>(null);
 
-  protected readonly summary = computed(() => {
-    const items = this.store.liveItems();
-    const categories = this.store.liveCategories();
-    const units = items.reduce((total, item) => total + item.stock, 0);
-    return `${items.length} artikelen in ${categories.length} categorieën · ${units} stuks op voorraad`;
-  });
-
   protected readonly groups = computed(() => {
     const items = this.store.liveItems();
     return this.store.liveCategories().map((category) => {
@@ -40,7 +33,6 @@ export class InventoryPage {
       return {
         category,
         items: own.map((item) => ({ item, low: item.stock <= LOW_STOCK_THRESHOLD })),
-        meta: `${own.length} artikelen · ${own.reduce((total, item) => total + item.stock, 0)} stuks`,
       };
     });
   });

@@ -1,9 +1,6 @@
 <div class="page">
   <header class="page__head">
-    <div class="page__titles">
-      <h1>Inventaris</h1>
-      <span class="page__meta">{{ summary() }}</span>
-    </div>
+    <h1 class="page__title">Inventaris</h1>
     <button type="button" class="iconbtn" (click)="manageCategories()" title="Categorieën beheren">
       <app-icon name="edit" />
     </button>
@@ -12,10 +9,7 @@
   @for (group of groups(); track group.category.id) {
     <section class="card">
       <header class="card__head">
-        <div class="card__titles">
-          <span class="card__name">{{ group.category.name }}</span>
-          <span class="card__meta">{{ group.meta }}</span>
-        </div>
+        <span class="card__name">{{ group.category.name }}</span>
         <button
           type="button"
           class="dark"
