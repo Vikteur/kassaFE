@@ -1,0 +1,58 @@
+<div class="cal">
+  <div class="cal__head">
+    @if (view().canPrev) {
+      <button type="button" class="cal__nav" (click)="prev()" aria-label="Vorige">
+        <app-icon name="chevron-left" />
+      </button>
+    } @else {
+      <span class="cal__nav cal__nav--off" aria-hidden="true"><app-icon name="chevron-left" /></span>
+    }
+
+    <span class="cal__title">{{ view().title }}</span>
+
+    @if (view().canNext) {
+      <button type="button" class="cal__nav" (click)="next()" aria-label="Volgende">
+        <app-icon name="chevron-right" />
+      </button>
+    } @else {
+      <span class="cal__nav cal__nav--off" aria-hidden="true"><app-icon name="chevron-right" /></span>
+    }
+  </div>
+
+  @if (view().mode === 'day') {
+    <div class="days">
+      @for (day of view().weekDays; track day) {
+        <span class="days__label">{{ day }}</span>
+      }
+      @for (cell of view().days; track $index) {
+        @if (cell.blank) {
+          <span></span>
+        } @else {
+          <button
+            type="button"
+            class="cell"
+            [class.is-selected]="cell.selected"
+            [disabled]="cell.disabled"
+            (click)="pick(cell.offset, cell.disabled)"
+          >
+            {{ cell.label }}
+          </button>
+        }
+      }
+    </div>
+  } @else {
+    <div class="blocks" [style.grid-template-columns]="'repeat(' + view().blockColumns + ', 1fr)'">
+      @for (block of view().blocks; track block.label) {
+        <button
+          type="button"
+          class="cell cell--block"
+          [class.is-selected]="block.selected"
+          [disabled]="block.disabled"
+          (click)="pick(block.offset, block.disabled)"
+        >
+          {{ block.label }}
+        </button>
+      }
+    </div>
+  }
+</div>

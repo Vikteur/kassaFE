@@ -1,0 +1,33 @@
+<form class="dialog" (submit)="$event.preventDefault(); save()">
+  <h2 class="dialog__title">{{ title }}</h2>
+
+  <label class="field">
+    <span class="field__label">Naam</span>
+    <input [value]="name()" (input)="setName($event)" placeholder="Artikelnaam" autocomplete="off" />
+  </label>
+
+  <div class="dialog__row">
+    <label class="field">
+      <span class="field__label">Prijs (€)</span>
+      <input [value]="price()" (input)="setPrice($event)" inputmode="decimal" placeholder="0,00" class="num" />
+    </label>
+    <label class="field">
+      <span class="field__label">Voorraad</span>
+      <input [value]="stock()" (input)="setStock($event)" inputmode="numeric" placeholder="0" class="num" />
+    </label>
+  </div>
+
+  <label class="field">
+    <span class="field__label">Categorie</span>
+    <select [value]="categoryId()" (change)="setCategory($event)">
+      @for (category of categories(); track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+      }
+    </select>
+  </label>
+
+  <div class="dialog__actions">
+    <button type="button" class="ghost" (click)="cancel()">Annuleren</button>
+    <button type="submit" class="primary" [disabled]="saving()">Opslaan</button>
+  </div>
+</form>

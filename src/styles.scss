@@ -1,0 +1,143 @@
+@use '@angular/material' as mat;
+@use 'styles/tokens';
+@use 'styles/base';
+
+// Angular Material only supplies the overlays here (dialog, bottom sheet,
+// snackbar, select, menu). Its system variables are re-pointed at the design
+// tokens so a dialog reads as part of the same product, not a Material app.
+html {
+  height: 100%;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$rose-palette,
+        tertiary: mat.$rose-palette,
+      ),
+      typography: (
+        plain-family: (
+          Archivo,
+          'Helvetica Neue',
+          Helvetica,
+          Arial,
+          sans-serif,
+        ),
+        brand-family: (
+          Archivo,
+          'Helvetica Neue',
+          Helvetica,
+          Arial,
+          sans-serif,
+        ),
+      ),
+      density: 0,
+    )
+  );
+
+  --mat-sys-primary: var(--accent);
+  --mat-sys-on-primary: #fff;
+  --mat-sys-surface: var(--surface);
+  --mat-sys-surface-container: var(--surface);
+  --mat-sys-surface-container-high: var(--surface);
+  --mat-sys-surface-container-highest: var(--subtle);
+  --mat-sys-surface-container-low: var(--surface);
+  --mat-sys-on-surface: var(--ink);
+  --mat-sys-on-surface-variant: var(--muted);
+  --mat-sys-outline: var(--line);
+  --mat-sys-outline-variant: var(--line);
+  --mat-sys-corner-large: var(--r-lg);
+  --mat-sys-corner-extra-large: var(--r-lg);
+}
+
+body {
+  color-scheme: light;
+}
+
+// Dialogs and sheets carry their own padding, so strip Material's.
+.kassa-dialog .mat-mdc-dialog-surface {
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-modal);
+  padding: 0;
+  overflow: hidden;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  --mdc-dialog-container-color: var(--surface);
+}
+
+.kassa-sheet {
+  --mat-bottom-sheet-container-background-color: var(--surface);
+  --mat-bottom-sheet-container-shape: 0;
+  padding: 0 !important;
+  max-height: 82vh;
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--ink);
+  --mdc-snackbar-supporting-text-color: #fff;
+  --mdc-snackbar-container-shape: var(--r-md);
+  --mat-snack-bar-button-color: var(--accent-soft);
+}
+
+// The employee picker renders in an overlay, so its styling has to be global.
+.user-menu {
+  --mat-menu-container-shape: var(--r-md);
+
+  .mat-mdc-menu-content {
+    padding: 6px !important;
+  }
+
+  &__label {
+    padding: 6px 10px 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  &__row.mat-mdc-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    border-radius: var(--r-sm);
+    padding: 6px 10px;
+  }
+
+  &__initials {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: var(--r-pill);
+    background: var(--subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  &__name {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &__role {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  &__check {
+    margin-left: auto;
+    color: var(--accent);
+    font-size: 15px;
+  }
+}

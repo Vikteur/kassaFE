@@ -1,0 +1,39 @@
+// Design tokens lifted verbatim from the Kassa Nova design prototype.
+// Anything visual in the app resolves back to one of these.
+:root {
+  --canvas: #f4f3f0;
+  --surface: #fff;
+  --surface-hover: #faf9f7;
+  --subtle: #f4f3f0;
+  --subtle-hover: #e8e6e1;
+
+  --ink: #14161a;
+  --ink-hover: #2b2e35;
+  --muted: #6d6f76;
+  --dim: #9a9ca2;
+  --faint: #b9bac0;
+  --ghost: #d3d4d8;
+
+  --line: rgba(20, 22, 26, 0.1);
+  --line-strong: rgba(20, 22, 26, 0.22);
+
+  --accent: oklch(0.55 0.16 28);
+  --accent-hover: oklch(0.48 0.16 28);
+  --accent-soft: oklch(0.93 0.03 28);
+  --accent-tint: oklch(0.97 0.02 28);
+  --ok: oklch(0.42 0.09 155);
+  --ok-tint: oklch(0.96 0.03 155);
+
+  --r-xs: 5px;
+  --r-sm: 9px;
+  --r-md: 11px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  --shadow-tile: 0 4px 14px rgba(20, 22, 26, 0.09);
+  --shadow-pop: 0 12px 34px rgba(20, 22, 26, 0.16);
+  --shadow-modal: 0 24px 60px rgba(20, 22, 26, 0.22);
+
+  --header-h: 68px;
+  --bottom-nav-h: 62px;
+}

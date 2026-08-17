@@ -1,0 +1,61 @@
+<div class="dialog">
+  <header class="dialog__head">
+    <h2 class="dialog__title">Categorieën beheren</h2>
+    <button type="button" class="iconbtn" (click)="close()" aria-label="Sluiten">
+      <app-icon name="close" />
+    </button>
+  </header>
+
+  <p class="dialog__hint">
+    Pas de naam aan of verwijder een categorie. Verwijderen wist ook de artikelen erin.
+  </p>
+
+  <div class="rows">
+    @for (row of rows(); track row.category.id) {
+      <div class="row">
+        <input
+          [value]="row.category.name"
+          (change)="rename(row.category.id, $event)"
+          [attr.aria-label]="'Naam van ' + row.category.name"
+        />
+        <span class="row__count">{{ row.count }} artikelen</span>
+        <button
+          type="button"
+          class="iconbtn iconbtn--danger"
+          (click)="askRemove(row.category.id)"
+          [attr.aria-label]="row.category.name + ' verwijderen'"
+        >
+          <app-icon name="trash" />
+        </button>
+      </div>
+
+      @if (confirmingId() === row.category.id) {
+        <div class="confirm">
+          <span>{{ row.count }} artikelen verdwijnen mee. Zeker?</span>
+          <div class="confirm__actions">
+            <button type="button" class="ghost" (click)="cancelRemove()">Annuleren</button>
+            <button type="button" class="danger" (click)="confirmRemove(row.category.id)">
+              Verwijderen
+            </button>
+          </div>
+        </div>
+      }
+    } @empty {
+      <p class="dialog__hint">Nog geen categorieën.</p>
+    }
+  </div>
+
+  <form class="add" (submit)="$event.preventDefault(); add()">
+    <input
+      [value]="newName()"
+      (input)="setNewName($event)"
+      placeholder="Nieuwe categorie"
+      aria-label="Nieuwe categorie"
+    />
+    <button type="submit" class="dark" aria-label="Categorie toevoegen">
+      <app-icon name="plus" />
+    </button>
+  </form>
+
+  <button type="button" class="primary" (click)="close()">Klaar</button>
+</div>

@@ -1,0 +1,112 @@
+@switch (step()) {
+  @case ('method') {
+    <div class="pay pay--center">
+      <div class="pay__amount">
+        <span class="pay__label">Te betalen</span>
+        <span class="pay__total num">{{ totalCents() | eur }}</span>
+      </div>
+      <p class="pay__question">Hoe wil de klant betalen?</p>
+      <div class="pay__methods">
+        <button type="button" class="method" (click)="chooseCash()">
+          <span class="method__cash" aria-hidden="true"></span>
+          Contant
+        </button>
+        <button type="button" class="method" (click)="chooseCard()">
+          <span class="method__card" aria-hidden="true"></span>
+          Kaart
+        </button>
+      </div>
+      <button type="button" class="pay__cancel" (click)="cancel()">Annuleren</button>
+    </div>
+  }
+
+  @case ('cash') {
+    <div class="pay">
+      <header class="pay__head">
+        <span class="pay__heading">Contante betaling</span>
+        <button type="button" class="iconbtn" (click)="cancel()" aria-label="Sluiten">
+          <app-icon name="close" />
+        </button>
+      </header>
+
+      <div class="tiles">
+        <div class="tile">
+          <span class="tile__label">Te betalen</span>
+          <span class="tile__value num">{{ totalCents() | eur }}</span>
+        </div>
+        <div class="tile tile--ok">
+          <span class="tile__label">Terug te geven</span>
+          <span class="tile__value num">{{ changeCents() | eur }}</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cash-received">Ontvangen bedrag</label>
+        <input
+          id="cash-received"
+          inputmode="decimal"
+          placeholder="0,00"
+          [value]="cashInput()"
+          (input)="onCashInput($event)"
+          class="num"
+        />
+        <div class="quick">
+          @for (amount of quickCash; track amount) {
+            <button type="button" (click)="setQuickCash(amount)" class="num">{{ amount | eur }}</button>
+          }
+        </div>
+      </div>
+
+      <div class="keypad">
+        @for (key of keys; track key) {
+          <button type="button" (click)="press(key)" [attr.aria-label]="key === 'del' ? 'Wissen' : key">
+            @if (key === 'del') {
+              <app-icon name="backspace" />
+            } @else {
+              {{ key }}
+            }
+          </button>
+        }
+      </div>
+
+      @if (canFinishCash()) {
+        <button type="button" class="primary" (click)="finishCash()" [disabled]="busy()">
+          Betaling afronden
+        </button>
+      } @else {
+        <p class="hint">Ontvangen bedrag te laag</p>
+      }
+    </div>
+  }
+
+  @case ('card') {
+    <div class="pay pay--center">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="pay__amount">
+        <span class="pay__heading">Wachten op terminal</span>
+        <span class="pay__sub">Laat de klant {{ totalCents() | eur }} betalen op de betaalterminal.</span>
+      </div>
+      <button type="button" class="dark" (click)="finishCard()" [disabled]="busy()">
+        Betaling geslaagd
+      </button>
+      <button type="button" class="pay__cancel" (click)="cancel()">Annuleren</button>
+    </div>
+  }
+
+  @case ('done') {
+    <div class="pay pay--center">
+      <div class="done" aria-hidden="true"><app-icon name="check" /></div>
+      <span class="pay__heading pay__heading--big">Betaling voltooid</span>
+      <span class="pay__sub">
+        Betaald met {{ paidMethod() === 'CASH' ? 'contant' : 'kaart' }} · {{ paidCents() | eur }}
+      </span>
+      @if (hasChange()) {
+        <div class="change">
+          <span class="change__label">Wisselgeld voor de klant</span>
+          <span class="change__value num">{{ paidChangeCents() | eur }}</span>
+        </div>
+      }
+      <button type="button" class="primary" (click)="newOrder()">Nieuwe bestelling</button>
+    </div>
+  }
+}

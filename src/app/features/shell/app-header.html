@@ -1,0 +1,53 @@
+<header class="header">
+  <button type="button" class="brand" (click)="shell.openMenu()" title="Menu" aria-label="Menu openen">
+    <span class="brand__mark" aria-hidden="true">K</span>
+    <span class="brand__name">Vespardennes</span>
+  </button>
+
+  @if (viewport.isDesktop()) {
+    <nav class="nav" aria-label="Hoofdnavigatie">
+      <a routerLink="/verkoop" routerLinkActive="is-active">Verkoop</a>
+      <a routerLink="/inventaris" routerLinkActive="is-active">Inventaris</a>
+      <a routerLink="/historiek" routerLinkActive="is-active">Historiek</a>
+    </nav>
+  }
+
+  <div class="header__end">
+    @if (showStatus()) {
+      <button
+        type="button"
+        class="status"
+        [class.status--queued]="outbox.pending() > 0"
+        (click)="forceSync()"
+        [title]="statusLabel() + ' - tik om opnieuw te proberen'"
+      >
+        <app-icon [name]="sync.syncing() ? 'sync' : 'offline'" [class.spin]="sync.syncing()" />
+        <span class="status__text">{{ statusLabel() }}</span>
+      </button>
+    }
+
+    <button type="button" class="user" [matMenuTriggerFor]="userMenu" aria-label="Medewerker kiezen">
+      <span class="user__initials" aria-hidden="true">{{ initials() }}</span>
+      @if (viewport.isDesktop()) {
+        <span class="user__name">{{ store.currentEmployee()?.name }}</span>
+      }
+      <app-icon name="chevron-down" class="user__caret" />
+    </button>
+
+    <mat-menu #userMenu="matMenu" class="user-menu">
+      <div class="user-menu__label">Medewerker</div>
+      @for (employee of store.employees(); track employee.id) {
+        <button type="button" mat-menu-item class="user-menu__row" (click)="pickEmployee(employee.id)">
+          <span class="user-menu__initials" aria-hidden="true">{{ employeeInitials(employee.name) }}</span>
+          <span class="user-menu__text">
+            <span class="user-menu__name">{{ employee.name }}</span>
+            <span class="user-menu__role">{{ employee.role }}</span>
+          </span>
+          @if (employee.id === store.employeeId()) {
+            <app-icon name="check" class="user-menu__check" />
+          }
+        </button>
+      }
+    </mat-menu>
+  </div>
+</header>

@@ -1,0 +1,246 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--surface);
+
+  &__head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  &__titles {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__meta {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__lines {
+    flex: 1;
+    overflow: auto;
+    padding: 8px 12px;
+    min-height: 0;
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 44px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  &__emptybox {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px dashed var(--line-strong);
+  }
+
+  &__foot {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  &__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 3px;
+
+    span:first-child {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    span:last-child {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  &--sheet {
+    .panel__lines {
+      padding: 6px 10px;
+    }
+
+    .panel__total span:last-child {
+      font-size: 28px;
+    }
+  }
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 10px;
+  border-radius: var(--r-sm);
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  &__name {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  &__unit {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  &__total {
+    min-width: 66px;
+    text-align: right;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--subtle);
+  border-radius: var(--r-sm);
+  padding: 2px;
+
+  button {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+    border-radius: 7px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+
+    &:hover {
+      background: var(--accent-soft);
+    }
+
+    @media (max-width: 759px) {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  &__value {
+    min-width: 24px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+}
+
+.link {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 9px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--subtle);
+    color: var(--ink);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+.iconbtn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--subtle);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 15px;
+
+  &:hover {
+    background: var(--subtle-hover);
+  }
+}
+
+.checkout {
+  margin-top: 4px;
+  height: 48px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  &:disabled {
+    background: var(--subtle);
+    color: var(--faint);
+    cursor: default;
+  }
+}

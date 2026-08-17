@@ -1,0 +1,122 @@
+<div class="page">
+  <header class="page__head">
+    <div class="page__titles">
+      <h1>Historiek</h1>
+      <span class="page__meta">{{ rangeLabel() }}</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <select
+      class="controls__type"
+      [value]="period()"
+      (change)="selectPeriod($event)"
+      aria-label="Periodetype"
+    >
+      @for (type of periodTypes; track type) {
+        <option [value]="type">{{ periodNames[type] }}</option>
+      }
+    </select>
+
+    <div class="controls__step">
+      <button type="button" (click)="older()" [disabled]="!canOlder()" aria-label="Vorige periode">
+        <app-icon name="chevron-left" />
+      </button>
+      <button type="button" (click)="newer()" [disabled]="!canNewer()" aria-label="Volgende periode">
+        <app-icon name="chevron-right" />
+      </button>
+    </div>
+
+    <div class="controls__actions">
+      <button type="button" class="iconbtn" (click)="exportCsv()" title="Exporteer naar Excel">
+        <app-icon name="download" />
+      </button>
+      <button type="button" class="dark" (click)="openMail()" title="Verstuur via e-mail">
+        <app-icon name="mail" />
+      </button>
+    </div>
+  </div>
+
+  <div class="picker">
+    <button type="button" class="picker__toggle" (click)="toggleCalendar()">
+      <span>{{ rangeLabel() }}</span>
+      <app-icon [name]="calendarOpen() ? 'chevron-up' : 'chevron-down'" />
+    </button>
+    @if (calendarOpen()) {
+      <app-period-calendar
+        [period]="period()"
+        [offset]="offset()"
+        (picked)="pickOffset($event)"
+      />
+    }
+  </div>
+
+  @if (result(); as loaded) {
+    @if (loaded.localOnly) {
+      <p class="banner">
+        <app-icon name="offline" />
+        Offline - dit zijn enkel de verkopen van dit toestel. Verbind om de cijfers van de hele
+        winkel te zien.
+      </p>
+    }
+
+    <section class="table">
+      @if (viewport.isDesktop()) {
+        <div class="table__head">
+          <span>Artikel</span>
+          <span>Categorie</span>
+          <span class="right">Aantal</span>
+          <span class="right">Omzet</span>
+        </div>
+      }
+
+      @for (row of loaded.report.rows; track row.name) {
+        <div class="table__row">
+          <span class="table__name">{{ row.name }}</span>
+          <span class="table__cat">{{ row.category }}</span>
+          <span class="table__qty num">{{ viewport.isMobile() ? '× ' : '' }}{{ row.qty }}</span>
+          <span class="table__rev num">{{ row.revenueCents | eur }}</span>
+        </div>
+      } @empty {
+        <p class="table__empty">
+          @if (loading()) {
+            Cijfers laden…
+          } @else {
+            Geen verkopen in deze periode.
+          }
+        </p>
+      }
+
+      @if (loaded.report.rows.length) {
+        <div class="table__row table__row--total">
+          <span class="table__name">Totaal</span>
+          <span></span>
+          <span class="table__qty num">
+            {{ viewport.isMobile() ? '× ' : '' }}{{ loaded.report.stats.qty }}
+          </span>
+          <span class="table__rev num">{{ loaded.report.stats.revenueCents | eur }}</span>
+        </div>
+      }
+    </section>
+
+    <div class="stats">
+      @for (stat of stats(); track stat.label) {
+        <div class="stat">
+          <span class="stat__label">{{ stat.label }}</span>
+          <span class="stat__value num">
+            @if (stat.money) {
+              {{ stat.value | eur }}
+            } @else {
+              {{ stat.value }}
+            }
+          </span>
+          @if (viewport.isDesktop()) {
+            <span class="stat__hint">{{ stat.hint }}</span>
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="page__empty">Cijfers laden…</p>
+  }
+</div>

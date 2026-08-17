@@ -1,0 +1,119 @@
+<div class="page">
+  <header class="page__head">
+    <div class="page__titles">
+      <h1>Inventaris</h1>
+      <span class="page__meta">{{ summary() }}</span>
+    </div>
+    <button type="button" class="iconbtn" (click)="manageCategories()" title="Categorieën beheren">
+      <app-icon name="edit" />
+    </button>
+  </header>
+
+  @for (group of groups(); track group.category.id) {
+    <section class="card">
+      <header class="card__head">
+        <div class="card__titles">
+          <span class="card__name">{{ group.category.name }}</span>
+          <span class="card__meta">{{ group.meta }}</span>
+        </div>
+        <button
+          type="button"
+          class="dark"
+          (click)="addItem(group.category.id)"
+          [attr.aria-label]="'Artikel toevoegen aan ' + group.category.name"
+        >
+          <app-icon name="plus" />
+        </button>
+      </header>
+
+      @if (viewport.isDesktop()) {
+        <div class="colhead">
+          <span>Artikel</span>
+          <span class="right">Prijs</span>
+          <span class="center">Voorraad</span>
+          <span class="right">Acties</span>
+        </div>
+      }
+
+      @for (row of group.items; track row.item.id) {
+        <div class="row">
+          <span class="row__name">
+            {{ row.item.name }}
+            @if (row.low) {
+              <span class="badge">Lage voorraad</span>
+            }
+          </span>
+
+          <span class="row__price num">{{ row.item.priceCents | eur }}</span>
+
+          <span class="row__stock">
+            <span class="stepper">
+              <button
+                type="button"
+                (click)="step(row.item, -1)"
+                [attr.aria-label]="'Voorraad ' + row.item.name + ' verlagen'"
+              >
+                <app-icon name="minus" />
+              </button>
+              <input
+                [value]="row.item.stock"
+                (change)="setStock(row.item, $event)"
+                inputmode="numeric"
+                class="num"
+                [attr.aria-label]="'Voorraad van ' + row.item.name"
+              />
+              <button
+                type="button"
+                (click)="step(row.item, 1)"
+                [attr.aria-label]="'Voorraad ' + row.item.name + ' verhogen'"
+              >
+                <app-icon name="plus" />
+              </button>
+            </span>
+          </span>
+
+          <span class="row__actions">
+            <button
+              type="button"
+              class="iconbtn iconbtn--sm"
+              (click)="editItem(row.item)"
+              [attr.aria-label]="row.item.name + ' wijzigen'"
+            >
+              <app-icon name="edit" />
+            </button>
+            <button
+              type="button"
+              class="iconbtn iconbtn--sm iconbtn--danger"
+              (click)="askRemove(row.item.id)"
+              [attr.aria-label]="row.item.name + ' verwijderen'"
+            >
+              <app-icon name="trash" />
+            </button>
+          </span>
+
+          @if (confirmingId() === row.item.id) {
+            <div class="confirm">
+              <span>{{ row.item.name }} verwijderen?</span>
+              <span class="confirm__actions">
+                <button type="button" class="ghost" (click)="cancelRemove()">Annuleren</button>
+                <button type="button" class="danger" (click)="confirmRemove(row.item.id)">
+                  Verwijderen
+                </button>
+              </span>
+            </div>
+          }
+        </div>
+      } @empty {
+        <p class="card__empty">Nog geen artikelen in deze categorie.</p>
+      }
+    </section>
+  } @empty {
+    <p class="page__empty">
+      @if (store.hydrated()) {
+        Nog geen categorieën. Maak er een aan met de knop rechtsboven.
+      } @else {
+        Inventaris laden…
+      }
+    </p>
+  }
+</div>

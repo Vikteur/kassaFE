@@ -1,0 +1,56 @@
+<div class="sale">
+  <div class="sale__catalog">
+    <div class="tabs" role="tablist" aria-label="Categorieën">
+      @for (tab of tabs(); track tab.id) {
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          [class.is-active]="tab.active"
+          [attr.aria-selected]="tab.active"
+          (click)="selectCategory(tab.id)"
+        >
+          {{ tab.label }}<span class="tab__count">{{ tab.count }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="grid">
+      @for (tile of tiles(); track tile.item.id) {
+        <button type="button" class="tile" (click)="add(tile.item.id)">
+          <span class="tile__head">
+            <span class="tile__name">{{ tile.item.name }}</span>
+            @if (tile.qty > 0) {
+              <span class="tile__badge num">{{ tile.qty }}</span>
+            }
+          </span>
+          <span class="tile__price num">{{ tile.item.priceCents | eur }}</span>
+        </button>
+      } @empty {
+        <p class="grid__empty">
+          @if (store.hydrated()) {
+            Geen artikelen in deze categorie. Voeg ze toe onder Inventaris.
+          } @else {
+            Artikelen laden…
+          }
+        </p>
+      }
+    </div>
+  </div>
+
+  @if (viewport.isDesktop()) {
+    <aside class="sale__cart">
+      <app-cart-panel variant="aside" />
+    </aside>
+  }
+</div>
+
+@if (showCartBar()) {
+  <div class="cartbar">
+    <button type="button" class="cartbar__summary" (click)="openCart()">
+      <span class="cartbar__meta">{{ store.cartCount() }} artikel(en) · bekijk winkelwagen</span>
+      <span class="cartbar__total num">{{ store.cartTotalCents() | eur }}</span>
+    </button>
+    <button type="button" class="cartbar__pay" (click)="startCheckout()">Afrekenen</button>
+  </div>
+}

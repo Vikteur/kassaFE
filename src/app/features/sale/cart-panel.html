@@ -1,0 +1,73 @@
+<section class="panel" [class.panel--sheet]="variant() === 'sheet'">
+  <header class="panel__head">
+    <div class="panel__titles">
+      <span class="panel__title">Winkelwagen</span>
+      <span class="panel__meta">{{ countLabel() }}</span>
+    </div>
+    <div class="panel__actions">
+      <button type="button" class="link" (click)="store.clearCart()" [disabled]="store.cartCount() === 0">
+        Leegmaken
+      </button>
+      @if (variant() === 'sheet') {
+        <button type="button" class="iconbtn" (click)="closed.emit()" aria-label="Sluiten">
+          <app-icon name="close" />
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="panel__lines">
+    @for (row of store.cartRows(); track row.item.id) {
+      <div class="line">
+        <div class="line__text">
+          <span class="line__name">{{ row.item.name }}</span>
+          <span class="line__unit num">{{ row.item.priceCents | eur }} per stuk</span>
+        </div>
+        <div class="stepper">
+          <button
+            type="button"
+            (click)="store.bump(row.item.id, -1)"
+            [attr.aria-label]="'Eén ' + row.item.name + ' minder'"
+          >
+            <app-icon name="minus" />
+          </button>
+          <span class="stepper__value num">{{ row.qty }}</span>
+          <button
+            type="button"
+            (click)="store.bump(row.item.id, 1)"
+            [attr.aria-label]="'Eén ' + row.item.name + ' meer'"
+          >
+            <app-icon name="plus" />
+          </button>
+        </div>
+        <span class="line__total num">{{ row.lineTotalCents | eur }}</span>
+      </div>
+    } @empty {
+      <div class="panel__empty">
+        <span class="panel__emptybox" aria-hidden="true"></span>
+        <span>Tik op een artikel om het toe te voegen</span>
+      </div>
+    }
+  </div>
+
+  <footer class="panel__foot">
+    <div class="panel__row">
+      <span>Subtotaal</span><span class="num">{{ totalCents() | eur }}</span>
+    </div>
+    <div class="panel__row">
+      <span>BTW 21% (incl.)</span><span class="num">{{ vatCents() | eur }}</span>
+    </div>
+    <div class="panel__total">
+      <span>Totaal</span>
+      <span class="num">{{ totalCents() | eur }}</span>
+    </div>
+    <button
+      type="button"
+      class="checkout"
+      (click)="startCheckout()"
+      [disabled]="store.cartCount() === 0"
+    >
+      Afrekenen
+    </button>
+  </footer>
+</section>

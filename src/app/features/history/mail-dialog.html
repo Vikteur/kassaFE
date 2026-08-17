@@ -1,0 +1,29 @@
+<form class="dialog" (submit)="$event.preventDefault(); send()">
+  <h2 class="dialog__title">Rapport versturen</h2>
+
+  <div class="file">
+    <span class="file__name">{{ data.filename }}</span>
+    <span class="file__meta">{{ data.periodLabel }} · {{ data.revenueCents | eur }} omzet</span>
+  </div>
+
+  <label class="field">
+    <span class="field__label">Naar</span>
+    <input
+      type="email"
+      [value]="to()"
+      (input)="setTo($event)"
+      placeholder="naam@bedrijf.be"
+      autocomplete="email"
+    />
+  </label>
+
+  <p class="notice">
+    Verzenden per e-mail is nog niet geactiveerd op de server. Download het rapport zolang met de
+    exportknop.
+  </p>
+
+  <div class="dialog__actions">
+    <button type="button" class="ghost" (click)="cancel()">Annuleren</button>
+    <button type="submit" class="dark">Verstuur</button>
+  </div>
+</form>
