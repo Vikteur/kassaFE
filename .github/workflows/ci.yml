@@ -64,26 +64,3 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  deploy:
-    name: Deploy to kassa.viktorvansteenweghen.com
-    needs: publish
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      # The compose file lives in kassaBE and is already on the server; this job
-      # only refreshes the web container.
-      - name: Pull and restart
-        uses: appleboy/ssh-action@v1.2.5
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script: |
-            set -e
-            cd /opt/kassa
-            docker compose pull web
-            docker compose up -d web
-            docker image prune -f
-            docker compose ps
